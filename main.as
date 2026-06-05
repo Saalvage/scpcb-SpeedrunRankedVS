@@ -65,7 +65,7 @@ int peerSkinIdx;
 
 int sentId = 0;
 int lastReceivedId = 0;
-NPC@ ghost;
+NPC ghost;
 
 int peerFinishTimeMs = 0;
 bool hasFinished = false;
@@ -349,12 +349,12 @@ void Hook_LoadEntities() {
 }
 
 void CreateGhost() {
-    @ghost = NPC(NPC::Type::ClassD, Player::Collider.GetX(), Player::Collider.GetY() + 1.0, Player::Collider.GetZ());
+    ghost = NPC::Create(NPC::Type::ClassD, Player::Collider.GetX(), Player::Collider.GetY() + 1.0, Player::Collider.GetZ());
     ghost.State = 99;
     if (mySkinIdx > 0) {
         ghost.ChangeNPCTexture(mySkinIdx - 1);
     }
-    cast<Mesh@>(ghost.Object).Alpha = 0.5;
+    cast<Mesh>(ghost.Object).Alpha = 0.5;
     ghost.Collider.Hide();
     ghost.GravityMultiplier = 0;
 }
@@ -413,6 +413,6 @@ void Hook_PostLoad() {
 }
 
 // Gate B wants to take our ghost away! We can't have that.
-bool Hook_RemoveNPC(NPC@ n) {
+bool Hook_RemoveNPC(NPC n) {
     return n is ghost;
 }
