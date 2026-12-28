@@ -352,7 +352,7 @@ void CreateGhost() {
     ghost = NPC::Create(NPC::Type::ClassD, Player::Collider.GetX(), Player::Collider.GetY() + 1.0, Player::Collider.GetZ());
     ghost.State = 99;
     if (mySkinIdx > 0) {
-        ghost.ChangeNPCTexture(mySkinIdx - 1);
+        ghost.ChangeTexture(mySkinIdx - 1);
     }
     cast<Mesh>(ghost.Object).Alpha = 0.5;
     ghost.Collider.Hide();
